@@ -3,32 +3,35 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { serviceLinks, serviceLinkHref } from "@/lib/serviceLinks";
+import {
+  BUSINESS_NAME,
+  CITY_STATE_ZIP,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  SERVICE_AREA_CITIES,
+  STREET,
+  cityToSlug,
+} from "@/lib/site";
 
+// Only links to pages/sections that exist (no 404s). Removed because no page
+// exists for them: Careers, Franchise Opportunities, Warranty, Cleaning &
+// Maintenance, Your Privacy Choices.
 const footerLinks = {
   "Find Us": [
-    { label: "Find a Location", href: "/find-a-location/" },
-    { label: "Free Consultation", href: "/free-consultation/" },
-    { label: "Contact Us", href: "/contact/" },
+    { label: "Find a Location", href: "/#location" },
+    { label: "Free Consultation", href: "/#consultation" },
+    { label: "Contact Us", href: "/#location" },
   ],
-  Services: [
-    { label: "Full Bathroom Remodels", href: "/services/full-bathroom-remodel/" },
-    { label: "Accessible Bathrooms", href: "/services/accessible-bathrooms/" },
-    { label: "Tub & Shower Updates", href: "/services/tub-shower-updates/" },
-    { label: "Shower Remodels", href: "/services/shower-remodels/" },
-    { label: "Bathtub Remodels", href: "/services/bathtub-remodels/" },
-  ],
+  Services: serviceLinks.map((s) => ({ label: s.name, href: serviceLinkHref(s.slug) })),
   "About Us": [
-    { label: "Our Story", href: "/about/" },
-    { label: "Awards", href: "/about/awards/" },
-    { label: "Careers", href: "/about/careers/" },
-    { label: "Franchise Opportunities", href: "/franchise/" },
+    { label: "Our Story", href: "/#about" },
+    { label: "Awards", href: "/#awards" },
   ],
   Resources: [
-    { label: "Design Blog", href: "/blog/" },
-    { label: "Before & After Gallery", href: "/results/" },
-    { label: "FAQs", href: "/faqs/" },
-    { label: "Warranty", href: "/warranty/" },
-    { label: "Cleaning & Maintenance", href: "/cleaning-maintenance/" },
+    { label: "Design Blog", href: "/#blog" },
+    { label: "Before & After Gallery", href: "/#projects" },
+    { label: "FAQs", href: "/#faqs" },
   ],
 };
 
@@ -54,10 +57,18 @@ export default function SiteFooter() {
               className="mb-5 rounded-full"
             />
             <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">
-              Padilla Prestige Remodeling is America&apos;s largest bathroom remodeling company,
-              transforming bathrooms nationwide with expert design, quality
-              materials, and professional installation.
+              Padilla Prestige Remodeling LLC is a local bathroom remodeling company
+              serving Dallas–Fort Worth, based in Irving, TX.
             </p>
+            {/* NAP — must match the Google Business Profile exactly */}
+            <address className="not-italic text-sm text-white/70 leading-relaxed mb-6">
+              <span className="block font-semibold text-white">{BUSINESS_NAME}</span>
+              <span className="block">{STREET}</span>
+              <span className="block">{CITY_STATE_ZIP}</span>
+              <a href={PHONE_TEL} className="block hover:text-white transition-colors">
+                {PHONE_DISPLAY}
+              </a>
+            </address>
             {/* Social icons */}
             <div className="flex gap-3">
               {/* Facebook — with link */}
@@ -120,6 +131,23 @@ export default function SiteFooter() {
           ))}
         </div>
 
+        {/* City pages */}
+        <div className="border-t border-white/10 pt-8 mb-8">
+          <h4 className="text-sm font-bold text-white uppercase tracking-wide mb-4">Areas We Serve</h4>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {SERVICE_AREA_CITIES.map((city) => (
+              <li key={city}>
+                <Link
+                  href={`/bathroom-remodeling-${cityToSlug(city)}`}
+                  className="text-sm text-white/60 hover:text-white transition-colors"
+                >
+                  {city}, TX
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Newsletter */}
         <div className="border-t border-white/10 pt-8 mb-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -152,10 +180,9 @@ export default function SiteFooter() {
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
           <p>© 2026 Padilla Prestige Remodeling LLC. All Rights Reserved.</p>
           <div className="flex gap-4">
-            <Link href="/privacy/" className="hover:text-white/70 transition-colors">Privacy Policy</Link>
-            <Link href="/privacy-choices/" className="hover:text-white/70 transition-colors">Your Privacy Choices</Link>
-            <Link href="/terms/" className="hover:text-white/70 transition-colors">Terms of Use</Link>
-            <Link href="/sitemap/" className="hover:text-white/70 transition-colors">Sitemap</Link>
+            <Link href="/privacy-policy" className="hover:text-white/70 transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white/70 transition-colors">Terms of Use</Link>
+            <a href="/sitemap.xml" className="hover:text-white/70 transition-colors">Sitemap</a>
           </div>
         </div>
       </div>

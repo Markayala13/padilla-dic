@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Tag } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const offers = [

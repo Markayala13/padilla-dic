@@ -1,8 +1,10 @@
 "use client";
 
 import { MapPin, Phone, Clock, CheckCircle, Mail } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import Link from "next/link";
+import { cityToSlug } from "@/lib/site";
 
 const cities = [
   "Dallas","Plano","Irving","Garland","Mesquite","Richardson",
@@ -15,7 +17,7 @@ export default function LocationInfo() {
   const { ref, visible } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="bg-white border-b border-gray-100 py-12">
+    <section id="location" ref={ref} className="bg-white border-b border-gray-100 py-12 scroll-mt-[140px] md:scroll-mt-[200px]">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
@@ -47,14 +49,14 @@ export default function LocationInfo() {
                 <div>
                   <h3 className="font-bold text-gray-900 mb-1">Call Us</h3>
                   <a
-                    href="tel:12148105012"
+                    href="tel:+12148105012"
                     className="text-[#E07B00] font-semibold text-lg hover:underline"
                   >
                     +1 (214) 810-5012
                   </a>
                   <p className="text-xs text-gray-500 mt-0.5">Local Dallas number</p>
                   <a
-                    href="tel:12148105012"
+                    href="tel:+12148105012"
                     className="block text-sm text-gray-500 hover:text-[#E07B00] mt-1"
                   >
                     +1 (214) 810-5012 (National)
@@ -70,9 +72,9 @@ export default function LocationInfo() {
                     <div className="shrink-0 mt-1">
                       <Mail size={22} className="text-[#E07B00]" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="font-bold text-gray-900 mb-1">Email Us</h3>
-                      <a href="mailto:info@padillasprestigedfw.com" className="text-[#E07B00] text-sm hover:underline">
+                      <a href="mailto:info@padillasprestigedfw.com" className="text-[#E07B00] text-sm hover:underline [overflow-wrap:anywhere]">
                         info@padillasprestigedfw.com
                       </a>
                     </div>
@@ -129,7 +131,12 @@ export default function LocationInfo() {
           <div className="flex flex-wrap gap-x-3 gap-y-1.5">
             {cities.map((city) => (
               <span key={city} className="text-sm text-gray-500">
-                {city}
+                <Link
+                  href={`/bathroom-remodeling-${cityToSlug(city)}`}
+                  className="hover:text-[#E07B00] hover:underline transition-colors"
+                >
+                  {city}
+                </Link>
                 <span className="ml-3 text-gray-300">·</span>
               </span>
             ))}

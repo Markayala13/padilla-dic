@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const posts = [
   {
@@ -33,7 +34,7 @@ const posts = [
 
 export default function BlogResourcesSection() {
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section id="blog" className="bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -62,13 +63,26 @@ export default function BlogResourcesSection() {
               whileHover={{ y: -8, boxShadow: "0 28px 50px rgba(0,0,0,0.12)", transition: { type: "spring" as const, stiffness: 400, damping: 25 } }}
               className="group block border border-gray-100 rounded-xl overflow-hidden"
             >
-              <div className={post.fullImage ? "overflow-hidden" : "h-44 overflow-hidden"}>
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  style={post.fullImage ? undefined : { objectPosition: post.objectPosition }}
-                  className={`w-full transition-transform duration-500 group-hover:scale-105 ${post.fullImage ? "h-auto" : "h-full object-cover"}`}
-                />
+              <div className={post.fullImage ? "overflow-hidden" : "relative h-44 overflow-hidden"}>
+                {post.fullImage ? (
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    width={1084}
+                    height={1451}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    className="w-full h-auto transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    style={{ objectPosition: post.objectPosition }}
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
               </div>
 
               <div className="p-5">

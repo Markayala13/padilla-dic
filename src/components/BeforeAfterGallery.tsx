@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { m as motion } from "framer-motion";
 
 const projects = [
   { label: "Custom Tile Shower", style: "Modern" },
@@ -39,10 +40,12 @@ function ProjectCard({ style, isBefore, index }: { style: string; isBefore: bool
   return (
     <div className="relative aspect-[4/3] overflow-hidden group">
       {isReal ? (
-        <img
+        <Image
           src={isBefore ? realImages[index].before : realImages[index].after}
           alt={isBefore ? "Before remodel" : "After remodel"}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 200px"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
         <div

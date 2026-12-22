@@ -1,7 +1,7 @@
 "use client";
 
 import { Award } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const awards = [
   {
@@ -20,7 +20,7 @@ const awards = [
 
 export default function AwardsSection() {
   return (
-    <section className="bg-[#f8f5f6] py-14 md:py-20">
+    <section id="awards" className="bg-[#f8f5f6] py-14 md:py-20">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 35 }}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { m as motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const states = [
@@ -248,7 +249,7 @@ export default function LocationConsultationForm() {
 
             <p className="text-xs text-gray-400 text-center">
               By submitting this form you agree to our{" "}
-              <a href="/privacy/" className="underline hover:text-[#E07B00]">Privacy Policy</a>.
+              <Link href="/privacy-policy" className="underline hover:text-[#E07B00]">Privacy Policy</Link>.
               We will never sell your information.
             </p>
           </form>

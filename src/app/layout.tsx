@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { localBusinessSchema } from "@/lib/site";
+import MotionProvider from "@/components/MotionProvider";
 
 const BASE_URL = "https://padillasprestigedfw.com";
 
@@ -30,9 +32,8 @@ export const metadata: Metadata = {
   authors: [{ name: "José Padilla", url: BASE_URL }],
   creator: "Padilla Prestige Remodeling LLC",
   publisher: "Padilla Prestige Remodeling LLC",
-  alternates: {
-    canonical: BASE_URL,
-  },
+  // Canonical is set per page (home, services, cities) so no page inherits
+  // the home canonical by mistake.
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -79,7 +80,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema()).replace(/</g, "\\u003c"),
+          }}
+        />
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

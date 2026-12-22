@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const team = [
@@ -17,7 +17,7 @@ export default function TeamSection() {
   const { ref, visible } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="bg-white py-16">
+    <section id="about" ref={ref} className="bg-white py-16">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -1,6 +1,6 @@
 "use client";
 import { Palette, Package, Wrench, Shield } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const features = [
   { icon: <Palette size={38} strokeWidth={1.4} />, title: "Free Design Service", description: "Our design consultants come to your home and create a custom plan tailored to your needs and style." },

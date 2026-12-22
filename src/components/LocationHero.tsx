@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Phone } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { m as motion, AnimatePresence } from "framer-motion";
 
 const slides = [
   "/images/hero-dallas.jpg",
@@ -23,30 +24,41 @@ export default function LocationHero() {
   return (
     <section className="w-full">
 
-      {/* MOBILE: full-width slider with overlay */}
+      {/* MOBILE: full-width slider with overlay.
+          Each layout renders its own copy of the slide; the `sizes` of each copy
+          makes the hidden one download only a tiny version. */}
       <div className="relative h-[480px] overflow-hidden md:hidden">
         <AnimatePresence initial={false}>
-          <motion.img
+          <motion.div
             key={current}
-            src={slides[current]}
-            alt="Bathroom remodel in Dallas"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1, ease: "easeInOut" }}
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
+            className="absolute inset-0"
+          >
+            <Image
+              src={slides[current]}
+              alt="Bathroom remodel in Dallas"
+              fill
+              preload={current === 0}
+              loading="eager"
+              sizes="(min-width: 768px) 1px, 100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
         </AnimatePresence>
         <div className="absolute inset-0 bg-black/45" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-          <motion.h1
+          {/* Mobile copy of the headline: a <p> so the page keeps a single H1 */}
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-4xl font-bold text-white leading-tight mb-4"
           >
             Beautiful Bathrooms<br />Made Easy
-          </motion.h1>
+          </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -57,7 +69,7 @@ export default function LocationHero() {
             easy, and more affordable than you might think.
           </motion.p>
           <motion.a
-            href="tel:12148105012"
+            href="tel:+12148105012"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -74,16 +86,23 @@ export default function LocationHero() {
         {/* Left: image with slider */}
         <div className="w-1/2 relative overflow-hidden">
           <AnimatePresence initial={false}>
-            <motion.img
+              <motion.div
               key={current}
-              src={slides[current]}
-              alt="Bathroom remodel in Dallas"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
+              className="absolute inset-0"
+            >
+              <Image
+                src={slides[current]}
+                alt="Bathroom remodel in Dallas"
+                fill
+                loading="eager"
+                sizes="(min-width: 768px) 50vw, 1px"
+                className="object-cover object-center"
+              />
+            </motion.div>
           </AnimatePresence>
         </div>
 
@@ -108,7 +127,7 @@ export default function LocationHero() {
               easy, and more affordable than you might think.
             </motion.p>
             <motion.a
-              href="tel:12148105012"
+              href="tel:+12148105012"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}

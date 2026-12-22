@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Star } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const platforms = [
   { name: "Facebook",    logo: "/images/logo-facebook.svg",    width: 110 },

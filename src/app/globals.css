@@ -49,7 +49,7 @@
 }
 
 :root {
-  /* Re-Bath brand red: #E07B00 */
+  /* Accent: #E07B00 */
   --background: oklch(1 0 0);
   --foreground: oklch(0.15 0 0);
   --card: oklch(1 0 0);
@@ -94,4 +94,11 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Speed: the browser skips layout/paint of home sections that are far below
+   the screen until the visitor scrolls near them (no visual change). */
+.home-main > :nth-child(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }

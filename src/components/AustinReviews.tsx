@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { Star } from "lucide-react";
-import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { m as motion } from "framer-motion";
+import { GOOGLE_REVIEWS_URL } from "@/lib/site";
 
 const reviews = [
   {
@@ -56,6 +58,15 @@ function StarRow({ count }: { count: number }) {
 }
 
 export default function AustinReviews() {
+  const track = useRef<HTMLDivElement>(null);
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-review-card]");
+    const step = card ? card.offsetWidth + 20 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
   return (
     <section id="reviews" className="bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4">
@@ -81,29 +92,48 @@ export default function AustinReviews() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reviews.map((r, i) => (
-            <motion.div
-              key={r.author}
-              initial={{ opacity: 0, y: 60, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ type: "spring" as const, stiffness: 70, damping: 18, delay: i * 0.08 }}
-              whileHover={{ y: -8, boxShadow: "0 24px 48px rgba(0,0,0,0.1)", transition: { type: "spring" as const, stiffness: 400, damping: 25 } }}
-              className="border border-gray-100 p-5 rounded-xl cursor-default"
+        {/* Swipeable carousel: native horizontal scroll with snap (finger swipe on phones) */}
+        <div className="relative">
+          <div
+            ref={track}
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label="Customer reviews"
+          >
+            {reviews.map((r) => (
+              <article
+                key={r.author}
+                data-review-card
+                className="snap-start shrink-0 w-[85%] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] border border-gray-100 p-6 rounded-xl bg-white shadow-sm flex flex-col"
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <Image src="/images/google-g.svg" alt="Google" width={20} height={20} className="h-5 w-5" />
+                  <StarRow count={r.rating} />
+                </div>
+                <p className="text-sm text-gray-700 leading-relaxed mt-3 mb-4 flex-1">
+                  &ldquo;{r.text}&rdquo;
+                </p>
+                <span className="text-sm font-semibold text-gray-900">{r.author}</span>
+              </article>
+            ))}
+          </div>
+          <div className="flex justify-center gap-3 mt-4">
+            <button
+              type="button"
+              aria-label="Previous reviews"
+              onClick={() => scrollByCard(-1)}
+              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-[#E07B00] hover:text-[#E07B00] transition-colors"
             >
-              <div className="flex items-center gap-2 mb-1">
-                <Image src="/images/google-g.svg" alt="Google" width={20} height={20} className="h-5 w-5" />
-                <StarRow count={r.rating} />
-              </div>
-              <p className="text-sm text-gray-700 leading-relaxed mt-3 mb-4 line-clamp-5">
-                &ldquo;{r.text}&rdquo;
-              </p>
-              <div className="flex items-center">
-                <span className="text-xs font-semibold text-gray-900">{r.author}</span>
-              </div>
-            </motion.div>
-          ))}
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              aria-label="Next reviews"
+              onClick={() => scrollByCard(1)}
+              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-[#E07B00] hover:text-[#E07B00] transition-colors"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
         <motion.div
@@ -111,10 +141,18 @@ export default function AustinReviews() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex justify-center mt-12"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10"
         >
           <a
-            href="https://www.google.com/search?client=mobilesearchapp&sa=X&sca_esv=564481a6c5832954&channel=iss&cs=0&hl=en&rlz=1MDAPLA_enUS1189US1189&v=402.0.850515619&biw=1920&bih=953&aic=0&sxsrf=ANbL-n6YYcXiBIh_sE1DdeUUuiXQ8r1YWQ:1768090879027&kgmid=/g/11yklvv7v1&q=Padilla%E2%80%99s+Prestige+Remodeling&shem=ptotplc,shrtsdl&shndl=30&source=sh/x/loc/uni/m1/1&kgs=17a1a39daa90fe82&utm_source=ptotplc,shrtsdl,sh/x/loc/uni/m1/1"
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-[#E07B00] text-[#E07B00] hover:bg-[#E07B00] hover:text-white font-bold px-8 py-4 rounded-full text-sm transition-colors"
+          >
+            Read all our reviews on Google
+          </a>
+          <a
+            href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#E07B00] hover:bg-[#B56000] text-white font-bold px-8 py-4 rounded-full text-sm transition-colors shadow-lg"
