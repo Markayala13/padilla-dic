@@ -41,6 +41,64 @@ export type ServicePage = {
 };
 
 
+function localPhoto(file: string, alt: string): Photo {
+  return { src: `/images/${file}`, alt };
+}
+
+const walkInCrewPhoto = localPhoto(
+  "walk-in-crew-dark-bath.jpg",
+  "Padilla Prestige crew member in a dark-tile bathroom remodel in Dallas–Fort Worth"
+);
+
+const walkInGalleryPhotos: Photo[] = [
+  localPhoto("walk-in-gallery-01.jpg", "Glass walk-in shower with marble-look tile and black fixtures in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-02.jpg", "Walk-in shower with marble-look walls and a window in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-03.jpg", "Glass shower with gray tile and a built-in bench in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-04.jpg", "Walk-in shower with white subway tile and pebble floor in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-05.jpg", "Gray vertical tile shower with a window in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-06.jpg", "Dark tile walk-in shower with pebble floor in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-07.jpg", "Marble-look walk-in shower with a recessed niche in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-08.jpg", "Glass shower with marble-look tile and dark mosaic floor in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-09.jpg", "Marble-look glass shower with a window in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-10.jpg", "Glass shower with marble tile beside a freestanding tub in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-11.jpg", "Open bathroom with a dark tiled shower in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-12.jpg", "Glass shower with marble-look tile and a window in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-13.jpg", "Bathroom with freestanding tub, vanities and glass shower in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-14.jpg", "Glass shower with pebble floor and glass-block window in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-15.jpg", "Dark marble bathroom with tub and glass shower in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-16.jpg", "Bathroom with freestanding tub and glass shower in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-17.jpg", "Glass shower with beige tile in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-18.jpg", "Walk-in shower with blue-gray marble tile in Dallas–Fort Worth"),
+  localPhoto("walk-in-gallery-19.jpg", "Bathroom with freestanding tub, vanity and glass shower in Dallas–Fort Worth"),
+];
+
+const guestGalleryPhotos: Photo[] = [
+  localPhoto("guest-gallery-01.jpg", "Guest bathroom with marble-look glass shower and toilet in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-02.jpg", "Padilla Prestige crew member in a guest shower remodel in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-03.jpg", "Dark vertical tile shower with pebble floor in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-04.jpg", "Marble-look shower with sliding glass door in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-05.jpg", "Dark blue vertical tile shower with pebble floor in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-06.jpg", "Dark blue tile shower with glass door in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-07.jpg", "Guest shower remodel in progress with pebble floor in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-08.jpg", "White shower with pebble floor and black fixtures in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-09.jpg", "Padilla Prestige crew member finishing a guest bathroom in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-10.jpg", "Marble-look shower with pebble floor in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-11.jpg", "White marble shower with pebble floor and niche in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-12.jpg", "Glass shower with pebble floor in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-13.jpg", "Padilla Prestige crew member standing in a guest shower in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-14.jpg", "Guest shower with patterned tile during remodel in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-15.jpg", "Guest bathroom with patterned tile shower and toilet in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-16.jpg", "Glass shower with marble-look tile and vanity in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-17.jpg", "Guest bathroom with glass shower, vanity and toilet in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-18.jpg", "Marble-look shower with pebble floor and niche in Dallas–Fort Worth"),
+  localPhoto("guest-gallery-19.jpg", "Glass shower with gray tile and pebble floor in Dallas–Fort Worth"),
+];
+
+const masterBathroomCard = localPhoto(
+  "master-bathroom-card.jpg",
+  "Padilla Prestige crew member in a remodeled master bathroom with freestanding tub in Dallas–Fort Worth"
+);
+
 export const services: ServicePage[] = [
   // 3.1
   {
@@ -115,7 +173,14 @@ export const services: ServicePage[] = [
     ],
     cta: "Ready for a shower built right from the waterproofing out? Call (214) 810-5012 or request your free consultation.",
     hero: photo("fullbath-9"),
-    gallery: [photo("fullbath-9"), photo("fullbath-2"), photo("fullbath-10"), photo("accessible-15")],
+    gallery: [
+      photo("fullbath-9"),
+      photo("fullbath-2"),
+      photo("fullbath-10"),
+      photo("accessible-15"),
+      walkInCrewPhoto,
+      ...walkInGalleryPhotos,
+    ],
     cityLinks: ["Irving", "Dallas", "Plano", "Coppell", "Carrollton"],
   },
 
@@ -191,7 +256,7 @@ export const services: ServicePage[] = [
       },
     ],
     cta: "Let's look at your master bathroom together. Call (214) 810-5012 for a free, no-obligation consultation.",
-    hero: photo("fullbath-1"),
+    hero: masterBathroomCard,
     gallery: [...photos("fullbath", 1, 12)],
     cityLinks: ["Irving", "Plano", "Coppell", "Frisco", "Carrollton"],
   },
@@ -268,8 +333,13 @@ export const services: ServicePage[] = [
       },
     ],
     cta: "Give your guests — and yourself — a bathroom that feels new. Request a free consultation at (214) 810-5012.",
-    hero: photo("tub-shower-11"),
-    gallery: [photo("tub-shower-11"), photo("tub-shower-13"), photo("tub-shower-1"), photo("tub-shower-10")],
+    hero: guestGalleryPhotos[0],
+    gallery: [
+      photo("tub-shower-13"),
+      photo("tub-shower-1"),
+      photo("tub-shower-10"),
+      ...guestGalleryPhotos,
+    ],
     cityLinks: ["Irving", "Dallas", "Carrollton", "Coppell"],
   },
 

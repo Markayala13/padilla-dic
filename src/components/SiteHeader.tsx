@@ -7,9 +7,8 @@ import { Menu, X, Phone, Search, ChevronDown } from "lucide-react";
 import { serviceLinks, serviceLinkHref } from "@/lib/serviceLinks";
 
 const navLinks = [
-  { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/#before-after" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQs", href: "/#faqs" },
 ];
@@ -212,7 +211,7 @@ export default function SiteHeader() {
       <div className="bg-[#E07B00] w-full">
         <div className="max-w-7xl mx-auto px-6 py-2.5 flex justify-center">
           <Link
-            href="/#projects"
+            href="/#before-after"
             className="text-white font-bold text-sm tracking-wide hover:opacity-90 transition-opacity"
           >
             View Before &amp; After Projects

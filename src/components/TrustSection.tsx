@@ -48,9 +48,8 @@ export default function TrustSection() {
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
           className="text-gray-600 text-base leading-relaxed mb-3"
         >
-          More than <strong className="text-gray-900">1,000 Padilla Prestige customers</strong> across
-          Dallas, TX have reviewed their experiences, and we&apos;re proud of our{" "}
-          <strong className="text-gray-900">4.8 out of 5 rating</strong>.
+          More than 100 homeowners across Dallas, TX have trusted Padilla Prestige with their
+          remodels, and we&apos;re proud of our 4.8 out of 5 rating.
         </motion.p>
 
         <motion.p
@@ -60,9 +59,8 @@ export default function TrustSection() {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="text-gray-600 text-base leading-relaxed mb-10"
         >
-          Fully licensed and insured — including <strong className="text-gray-900">plumbing</strong> and{" "}
-          <strong className="text-gray-900">electrical</strong> — so every remodel is done right,
-          safe, and up to code.
+          Fully licensed and insured — including additions, floors and kitchens — so every remodel
+          is done right, safe, and up to code.
         </motion.p>
 
         <motion.div

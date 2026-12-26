@@ -25,12 +25,10 @@ const footerLinks = {
   ],
   Services: serviceLinks.map((s) => ({ label: s.name, href: serviceLinkHref(s.slug) })),
   "About Us": [
-    { label: "Our Story", href: "/#about" },
     { label: "Awards", href: "/#awards" },
   ],
   Resources: [
-    { label: "Design Blog", href: "/#blog" },
-    { label: "Before & After Gallery", href: "/#projects" },
+    { label: "Before & After Gallery", href: "/#before-after" },
     { label: "FAQs", href: "/#faqs" },
   ],
 };
@@ -182,7 +180,6 @@ export default function SiteFooter() {
           <div className="flex gap-4">
             <Link href="/privacy-policy" className="hover:text-white/70 transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white/70 transition-colors">Terms of Use</Link>
-            <a href="/sitemap.xml" className="hover:text-white/70 transition-colors">Sitemap</a>
           </div>
         </div>
       </div>

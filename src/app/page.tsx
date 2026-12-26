@@ -5,16 +5,13 @@ import LocationInfo from "@/components/LocationInfo";
 import FeaturesBar from "@/components/FeaturesBar";
 import ServicesSection from "@/components/ServicesSection";
 import { publishedServices, serviceHref } from "@/lib/services";
-import OffersSection from "@/components/OffersSection";
 import FinancingSection from "@/components/FinancingSection";
 import JennyMarrsSection from "@/components/JennyMarrsSection";
-import TeamSection from "@/components/TeamSection";
-import BeforeAfterGallery from "@/components/BeforeAfterGallery";
+import BeforeAfterCta from "@/components/BeforeAfterCta";
 import AustinReviews from "@/components/AustinReviews";
 import AwardsSection from "@/components/AwardsSection";
 import FAQSection from "@/components/FAQSection";
 import LocationConsultationForm from "@/components/LocationConsultationForm";
-import BlogResourcesSection from "@/components/BlogResourcesSection";
 import TrustSection from "@/components/TrustSection";
 import SiteFooter from "@/components/SiteFooter";
 import WaterproofingSection from "@/components/WaterproofingSection";
@@ -46,15 +43,12 @@ export default function Home() {
         <BeforeAfterSliderSection />
         <FeaturesBar />
         <TrustSection />
-        <OffersSection />
         <FinancingSection />
         <JennyMarrsSection />
-        <TeamSection />
-        <BeforeAfterGallery />
+        <BeforeAfterCta />
         <AustinReviews />
         <AwardsSection />
         <FAQSection />
-        <BlogResourcesSection />
       </main>
       <SiteFooter />
       <FloatingGoogleButton />
